@@ -1,0 +1,51 @@
+"""
+Thuật toán DFS (Depth-First Search)
+Tìm kiếm theo chiều sâu
+"""
+import time
+import psutil
+import os
+from .utils import reconstruct_path
+
+
+def dfs_algorithm(draw, grid, start, end):
+    start_time = time.time()
+    process = psutil.Process(os.getpid())
+    start_memory = process.memory_info().rss / 1024 / 1024
+
+    nodes_explored = 0
+    stack = [start]
+    came_from = {}
+    visited = {start}
+
+    while stack:
+        current = stack.pop()
+        nodes_explored += 1
+
+        if current == end:
+            path_length = reconstruct_path(came_from, end, draw)
+            end.make_end()
+            return True, {
+                'thoi_gian': time.time() - start_time,
+                'so_nut': nodes_explored,
+                'do_dai_duong_di': path_length,
+                'bo_nho': process.memory_info().rss / 1024 / 1024 - start_memory
+            }
+
+        for neighbor in current.neighbors:
+            if neighbor not in visited:
+                came_from[neighbor] = current
+                visited.add(neighbor)
+                stack.append(neighbor)
+                neighbor.make_open()
+
+        draw()
+        if current != start:
+            current.make_closed()
+
+    return False, {
+        'thoi_gian': time.time() - start_time,
+        'so_nut': nodes_explored,
+        'do_dai_duong_di': 0,
+        'bo_nho': 0
+    }
