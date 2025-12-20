@@ -21,6 +21,7 @@ def greedy_algorithm(draw, grid, start, end):
     came_from = {}
     open_set_hash = {start}
     visited = set()  # Thêm visited set để tránh lặp vô hạn
+    cost = {start: 0}
 
     while not open_set.empty():
         current = open_set.get()[2]
@@ -40,12 +41,15 @@ def greedy_algorithm(draw, grid, start, end):
                 'thoi_gian': time.time() - start_time,
                 'so_nut': nodes_explored,
                 'do_dai_duong_di': path_length,
+                'chi_phi': cost[end],
                 'bo_nho': process.memory_info().rss / 1024 / 1024 - start_memory
             }
 
         for neighbor in current.neighbors:
             if neighbor not in visited and neighbor not in came_from:
                 came_from[neighbor] = current
+                step_cost = 5 if neighbor.is_mud() else 1
+                cost[neighbor] = cost[current] + step_cost
                 h_score = h(neighbor.get_pos(), end.get_pos())
                 count += 1
                 open_set.put((h_score, count, neighbor))
@@ -60,5 +64,6 @@ def greedy_algorithm(draw, grid, start, end):
         'thoi_gian': time.time() - start_time,
         'so_nut': nodes_explored,
         'do_dai_duong_di': 0,
+        'chi_phi': 0,
         'bo_nho': 0
     }

@@ -42,6 +42,7 @@ def a_star_algorithm(draw, grid, start, end):
                 'thoi_gian': end_time - start_time,
                 'so_nut': nodes_explored,
                 'do_dai_duong_di': path_length,
+                'chi_phi': g_score[end],
                 'bo_nho': process.memory_info().rss / 1024 / 1024 - start_memory
             }
 
@@ -67,5 +68,6 @@ def a_star_algorithm(draw, grid, start, end):
         'thoi_gian': time.time() - start_time,
         'so_nut': nodes_explored,
         'do_dai_duong_di': 0,
+        'chi_phi': 0,
         'bo_nho': 0
     }

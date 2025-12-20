@@ -17,6 +17,7 @@ def dfs_algorithm(draw, grid, start, end):
     stack = [start]
     came_from = {}
     visited = {start}
+    cost = {start: 0}
 
     while stack:
         current = stack.pop()
@@ -29,6 +30,7 @@ def dfs_algorithm(draw, grid, start, end):
                 'thoi_gian': time.time() - start_time,
                 'so_nut': nodes_explored,
                 'do_dai_duong_di': path_length,
+                'chi_phi': cost[end],
                 'bo_nho': process.memory_info().rss / 1024 / 1024 - start_memory
             }
 
@@ -36,6 +38,8 @@ def dfs_algorithm(draw, grid, start, end):
             if neighbor not in visited:
                 came_from[neighbor] = current
                 visited.add(neighbor)
+                step_cost = 5 if neighbor.is_mud() else 1
+                cost[neighbor] = cost[current] + step_cost
                 stack.append(neighbor)
                 neighbor.make_open()
 
@@ -47,5 +51,6 @@ def dfs_algorithm(draw, grid, start, end):
         'thoi_gian': time.time() - start_time,
         'so_nut': nodes_explored,
         'do_dai_duong_di': 0,
+        'chi_phi': 0,
         'bo_nho': 0
     }

@@ -56,7 +56,8 @@ def draw(win, grid, rows, width, title, metrics=None):
         y_offset = width + 30
         info_texts = [
             f"Thoi gian: {metrics['thoi_gian']:.3f}s | Nut: {metrics['so_nut']}",
-            f"Duong di: {metrics['do_dai_duong_di']} | Bo nho: {metrics['bo_nho']:.1f}MB"
+            f"Duong di: {metrics['do_dai_duong_di']} | Chi phi: {metrics['chi_phi']}",
+            f"Bo nho: {metrics['bo_nho']:.1f}MB"
         ]
         
         for text in info_texts:
@@ -267,20 +268,20 @@ def main():
         result = result_queue.get()
         results.append(result)
     
-    print("\n" + "="*80)
+    print("\n" + "="*90)
     print("KET QUA SO SANH CAC THUAT TOAN")
-    print("="*80)
-    print(f"{'Thuat toan':<15} {'Thoi gian(s)':<13} {'So nut':<10} {'Duong di':<10} {'Bo nho(MB)':<12}")
-    print("-"*80)
+    print("="*90)
+    print(f"{'Thuat toan':<15} {'Thoi gian(s)':<13} {'So nut':<10} {'Duong di':<10} {'Chi phi':<10} {'Bo nho(MB)':<12}")
+    print("-"*90)
     
     for name, success, metrics in sorted(results, key=lambda x: x[2]['thoi_gian']):
         if success:
             print(f"{name:<15} {metrics['thoi_gian']:<13.4f} {metrics['so_nut']:<10} "
-                  f"{metrics['do_dai_duong_di']:<10} {metrics['bo_nho']:<12.2f}")
+                  f"{metrics['do_dai_duong_di']:<10} {metrics['chi_phi']:<10} {metrics['bo_nho']:<12.2f}")
         else:
-            print(f"{name:<15} {'THAT BAI':<13} {metrics['so_nut']:<10} {'-':<10} {'-':<12}")
+            print(f"{name:<15} {'THAT BAI':<13} {metrics['so_nut']:<10} {'-':<10} {'-':<10} {'-':<12}")
     
-    print("="*80)
+    print("="*90)
     print("\nDong bat ky cua so nao de thoat tat ca")
     
     for p in processes:
