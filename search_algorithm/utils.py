@@ -11,6 +11,7 @@ PURPLE = (128, 0, 128)
 ORANGE = (255, 165, 0)
 GREY = (128, 128, 128)
 TURQUOISE = (64, 224, 208)
+BROWN = (139, 69, 19)
 
 
 class Spot:
@@ -37,6 +38,9 @@ class Spot:
     def is_barrier(self):
         return self.color == BLACK
 
+    def is_mud(self):
+        return self.color == BROWN
+
     def is_start(self):
         return self.color == ORANGE
 
@@ -57,6 +61,9 @@ class Spot:
 
     def make_barrier(self):
         self.color = BLACK
+
+    def make_mud(self):
+        self.color = BROWN
 
     def make_end(self):
         self.color = TURQUOISE

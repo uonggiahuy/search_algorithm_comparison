@@ -4,7 +4,7 @@ from multiprocessing import Process, Queue as MPQueue
 
 from search_algorithm import (
     Spot, a_star_algorithm, bfs_algorithm, dfs_algorithm, 
-    ucs_algorithm, greedy_algorithm, WHITE, BLACK, GREY
+    ucs_algorithm, greedy_algorithm, WHITE, BLACK, GREY, BROWN
 )
 WINDOW_WIDTH = 400
 WINDOW_HEIGHT = 450
@@ -24,6 +24,8 @@ def make_grid_from_data(grid_data, rows):
                 spot.make_start()
             elif color_code == 3:  
                 spot.make_end()
+            elif color_code == 4:  
+                spot.make_mud()
             grid[i].append(spot)
     
     return grid
@@ -138,7 +140,7 @@ def setup_phase():
         # Huong dan
         instructions = [
             "Chuot trai: Ve diem bat dau/ket thuc/chuong ngai vat",
-            "Chuot phai: Xoa",
+            "Chuot giua/Phim M: Ve bun (cost x5) | Chuot phai: Xoa",
             "Phim C: Xoa toan bo | Phim SPACE: Bat dau so sanh"
         ]
         
@@ -169,6 +171,15 @@ def setup_phase():
                     elif spot != end and spot != start:
                         spot.make_barrier()
 
+            elif pygame.mouse.get_pressed()[1]:  # Chuột giữa - vẽ bùn
+                pos = pygame.mouse.get_pos()
+                col = pos[0] // gap  
+                row = pos[1] // gap  
+                if 0 <= row < ROWS and 0 <= col < ROWS:
+                    spot = grid[row][col]
+                    if spot != start and spot != end:
+                        spot.make_mud()
+
             elif pygame.mouse.get_pressed()[2]:  
                 pos = pygame.mouse.get_pos()
                 col = pos[0] // gap  
@@ -182,6 +193,15 @@ def setup_phase():
                         end = None
 
             if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_m:  # Phím M - vẽ bùn
+                    pos = pygame.mouse.get_pos()
+                    col = pos[0] // gap  
+                    row = pos[1] // gap  
+                    if 0 <= row < ROWS and 0 <= col < ROWS:
+                        spot = grid[row][col]
+                        if spot != start and spot != end:
+                            spot.make_mud()
+                
                 if event.key == pygame.K_SPACE and start and end:
                     pygame.quit()
                     return grid, start.get_pos(), end.get_pos(), ROWS
@@ -215,6 +235,8 @@ def main():
                 grid_row.append(2)
             elif spot.is_end():
                 grid_row.append(3)
+            elif spot.is_mud():
+                grid_row.append(4)
             else:
                 grid_row.append(0)
         grid_data.append(grid_row)

@@ -39,7 +39,8 @@ def ucs_algorithm(draw, grid, start, end):
             }
 
         for neighbor in current.neighbors:
-            temp_cost = cost[current] + 1
+            step_cost = 5 if neighbor.is_mud() else 1
+            temp_cost = cost[current] + step_cost
             if temp_cost < cost[neighbor]:
                 came_from[neighbor] = current
                 cost[neighbor] = temp_cost

@@ -46,7 +46,8 @@ def a_star_algorithm(draw, grid, start, end):
             }
 
         for neighbor in current.neighbors:
-            temp_g_score = g_score[current] + 1
+            step_cost = 5 if neighbor.is_mud() else 1
+            temp_g_score = g_score[current] + step_cost
 
             if temp_g_score < g_score[neighbor]:
                 came_from[neighbor] = current
