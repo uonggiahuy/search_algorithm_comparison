@@ -1,1 +1,1 @@
-Note: install pygame for visualization and psutil for threading operation
+Note: install pygame for visualization and psutil 
